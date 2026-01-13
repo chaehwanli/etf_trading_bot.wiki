@@ -8,3 +8,4 @@ Welcome to the etf_trading_bot wiki!
 - [국내 주식 대상 자동 매매봇 전략 조사](20260110_국내주식_자동매매봇_전략조사)
 - [코인 대상 자동 매매봇 전략 조사](20260110_코인_자동매매봇_전략조사)
 - [Back_TEST](20260110_BACKTEST)
+- [Report Only Long Case](20260113_report_only_long_case)
