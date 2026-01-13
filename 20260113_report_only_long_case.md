@@ -57,3 +57,55 @@ optimize_parameters.py
 가장 시급하고 효과적인 조치는 신호 로직 수정입니다.
 
 [optimization_log_0114_new_rsi_.zip](https://github.com/user-attachments/files/24600033/optimization_log_0114_new_rsi_.zip)
+
+```
+Walkthrough: Trading Logic Fix and Hold Period Extension
+1. Logic Inversion Fix
+In 
+strategy/signal_generator.py
+, the 
+_analyze_signals_only_long
+ function was corrected.
+
+Before: Bearish signals triggered BUY, Bullish signals triggered HOLD.
+After: Bullish signals now correctly trigger BUY, and Bearish signals trigger HOLD.
+# Fixed Logic
+if current_position is None:
+    # BUY on Oversold + Bullish
+    if rsi_oversold and macd_bullish:
+        return SignalType.BUY, 0.8, "RSI 과매도 + MACD 상승 전환"
+    
+    # HOLD on Overbought + Bearish (Buy only at bottom)
+    if rsi_overbought and macd_bearish:
+        return SignalType.HOLD, 0.8, "RSI 과매수 + MACD 하락 전환"
+2. Holding Period Extension
+Updated 
+tesla_reversal_trading_bot.py
+, 
+nvda_reversal_trading_bot.py
+, AND 
+reversal_backtest.py
+.
+
+Change: Increased long_max_hold_days from 3 days to 5 days.
+Reason: To allow profitable trends to develop further and reduce premature FORCE_CLOSE exits.
+Files Updated:
+
+strategy/signal_generator.py
+tesla_reversal_trading_bot.py
+nvda_reversal_trading_bot.py
+reversal_backtest.py
+3. RSI Entry Threshold Optimization
+Updated 
+config/settings.py
+ and 
+strategy/signal_generator.py
+.
+
+Change: Optimized rsi_oversold threshold from 30 (effective 40) to 50.
+Reason: To increase trade frequency and capture "dip in uptrend" opportunities rather than just deep reversals.
+Results (2-year backtest):
+Total PnL: Increased from $3,105 to $11,364 (3.6x).
+Trades: Increased from 122 to 141.
+Win Rate: Improved from 47.5% to 48.9%.
+```
