@@ -56,3 +56,4 @@ optimize_parameters.py
 평균 손실: -$309.68
 가장 시급하고 효과적인 조치는 신호 로직 수정입니다.
 
+[optimization_log_0114_new_rsi_.zip](https://github.com/user-attachments/files/24600033/optimization_log_0114_new_rsi_.zip)
