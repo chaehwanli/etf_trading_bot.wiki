@@ -10,3 +10,4 @@ Welcome to the etf_trading_bot wiki!
 - [Back_TEST](20260110_BACKTEST)
 - [Report Only Long Case](20260113_report_only_long_case)
 - [KOSPI 주식 종목 분석](20260115_KOSPI_주식종목분석)
+- [코인 매매봇에서 사용하는 지표](20260127_코인_매매봇_사용_지표)
